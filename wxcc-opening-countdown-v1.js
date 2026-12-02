@@ -57,26 +57,17 @@ class WxccOpeningCountdownV1 extends HTMLElement {
         :host {
           display: inline-flex;
           align-items: center;
-          justify-content: flex-start;
+          justify-content: center;
           box-sizing: border-box;
-          width: auto;
-          max-width: 100%;
-          min-width: 0;
           font-family: inherit;
           color: inherit;
-          container-type: inline-size;
         }
 
         .box {
           display: flex;
           align-items: center;
-          flex-wrap: wrap;
-          gap: 4px 8px;
-          box-sizing: border-box;
-          max-width: 100%;
-          min-width: 0;
-          white-space: normal;
-          overflow-wrap: anywhere;
+          gap: 8px;
+          white-space: nowrap;
           padding: 4px 9px;
           border-radius: 6px;
           background: rgba(128,128,128,.12);
@@ -84,40 +75,11 @@ class WxccOpeningCountdownV1 extends HTMLElement {
 
         .status {
           font-weight: 700;
-          flex: 0 0 auto;
         }
 
         .time {
           font-variant-numeric: tabular-nums;
           font-weight: 600;
-          min-width: 0;
-        }
-
-        @container (max-width: 380px) {
-          .box {
-            gap: 3px 6px;
-            padding: 3px 6px;
-            font-size: 12px;
-          }
-
-          .dot {
-            width: 6px;
-            height: 6px;
-          }
-
-          .time {
-            font-size: 12px;
-          }
-        }
-
-        @container (max-width: 260px) {
-          .box {
-            align-items: flex-start;
-          }
-
-          .status, .time {
-            flex: 1 1 100%;
-          }
         }
 
         .open .status {
@@ -167,11 +129,9 @@ class WxccOpeningCountdownV1 extends HTMLElement {
     });
 
     const out = {};
-
     for (const p of fmt.formatToParts(date)) {
       if (p.type !== 'literal') out[p.type] = p.value;
     }
-
     return out;
   }
 
@@ -182,7 +142,6 @@ class WxccOpeningCountdownV1 extends HTMLElement {
 
     for (let i = 0; i < 4; i++) {
       const p = this.parts(new Date(guess));
-
       const represented = Date.UTC(
         Number(p.year),
         Number(p.month) - 1,
@@ -191,7 +150,6 @@ class WxccOpeningCountdownV1 extends HTMLElement {
         Number(p.minute),
         Number(p.second)
       );
-
       guess += target - represented;
     }
 
@@ -250,9 +208,7 @@ class WxccOpeningCountdownV1 extends HTMLElement {
       const open = this.parseTime(this.openTime);
       const close = this.parseTime(this.closeTime);
 
-      const nowMins =
-        Number(local.hour) * 60 + Number(local.minute);
-
+      const nowMins = Number(local.hour) * 60 + Number(local.minute);
       const openMins = open.hour * 60 + open.minute;
       const closeMins = close.hour * 60 + close.minute;
 
@@ -281,9 +237,7 @@ class WxccOpeningCountdownV1 extends HTMLElement {
 
         box.className = 'box open';
         status.textContent = 'OPEN NOW';
-        time.textContent =
-          `Closes in ${this.formatCountdown(closeAt - now)}`;
-
+        time.textContent = `Closes in ${this.formatCountdown(closeAt - now)}`;
         return;
       }
 
